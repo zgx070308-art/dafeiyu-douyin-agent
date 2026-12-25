@@ -1,0 +1,36 @@
+appId: com.dafeiyu.douyinagent
+productName: 大肥鱼 Douyin Agent
+directories:
+  output: release
+  buildResources: build
+files:
+  - apps/desktop/dist/**/*
+  - apps/desktop/package.json
+  - apps/renderer/dist/**/*
+  - packages/*/dist/**/*
+  - packages/*/package.json
+  - node_modules/sql.js/dist/sql-wasm.wasm
+  - node_modules/sql.js/dist/sql-wasm.js
+  - package.json
+asar: true
+asarUnpack:
+  - node_modules/sql.js/dist/sql-wasm.wasm
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: "Setup-${version}-${arch}.${ext}"
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 大肥鱼 Douyin Agent
+  language: "2052"
+
+publish:
+  - provider: github
+    owner: zgx070308-art
+    repo: dafeiyu-douyin-agent

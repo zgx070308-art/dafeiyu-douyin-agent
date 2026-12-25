@@ -1,0 +1,14 @@
+{
+  "name": "@dafeiyu/memory",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@dafeiyu/database": "0.1.0",
+    "@dafeiyu/shared": "0.1.0"
+  }
+}

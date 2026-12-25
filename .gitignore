@@ -1,0 +1,12 @@
+node_modules/
+dist/
+release/
+*.tsbuildinfo
+*.log
+*.sqlite
+*.sqlite-bak
+*.sqlite.tmp
+.env
+.env.local
+.secret-key
+user-data/

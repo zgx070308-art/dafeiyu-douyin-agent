@@ -1,0 +1,14 @@
+{
+  "name": "@dafeiyu/dsh-adapter",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@dafeiyu/agent-core": "0.1.0",
+    "@dafeiyu/shared": "0.1.0"
+  }
+}

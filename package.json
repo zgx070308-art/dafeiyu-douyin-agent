@@ -1,0 +1,38 @@
+{
+  "name": "dafeiyu-douyin-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "大肥鱼 Douyin Agent — 独立运行的 Windows 桌面 AI Agent（第一阶段）",
+  "author": "DaFeiYu Team",
+  "license": "MIT",
+  "main": "apps/desktop/dist/main.js",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "dependencies": {
+    "@dafeiyu/desktop": "0.1.0"
+  },
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "build": "npm run build:packages && npm run build:renderer && npm run build:desktop",
+    "build:packages": "npm run build -w @dafeiyu/shared && npm run build -w @dafeiyu/database && npm run build -w @dafeiyu/memory && npm run build -w @dafeiyu/model-router && npm run build -w @dafeiyu/browser-engine && npm run build -w @dafeiyu/douyin-learner && npm run build -w @dafeiyu/agent-core && npm run build -w @dafeiyu/dsh-adapter",
+    "build:renderer": "npm run build -w @dafeiyu/renderer",
+    "build:desktop": "npm run build -w @dafeiyu/desktop",
+    "typecheck": "tsc -b tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev:renderer": "npm run dev -w @dafeiyu/renderer",
+    "start": "npm run build && electron apps/desktop/dist/main.js",
+    "dist:win": "npm run build && electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.6",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  }
+}
